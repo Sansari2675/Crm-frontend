@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="pages.css/admin-panel.css">
+</head>
+<body>
+    <div id="admin-panel" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Admin Panel</h1>
+                <p>System administration and analytics</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3 id="totalUsers">0</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="activeUsers">0</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="systemUptime">99.9%</h3>
+                    <p>System Uptime</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="dataUsage">2.4GB</h3>
+                    <p>Data Usage</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="form-container">
+                    <h3>Export Data</h3>
+                    <p>Export customer data and reports</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="exportData('csv')">Export CSV</button>
+                        <button class="btn btn-success" onclick="exportData('excel')">Export Excel</button>
+                        <button class="btn btn-secondary" onclick="exportData('pdf')">Export PDF</button>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <h3>System Settings</h3>
+                    <p>Configure system preferences</p>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="showSystemSettings()">Configure</button>
+                        <button class="btn btn-danger" onclick="clearCache()">Clear Cache</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="pages.css/dashboard.css">
+</head>
+<body> 
+    <div id="dashboard" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Welcome to Your Dashboard</h1>
+                <p>Here's an overview of your customer data and recent activity</p>
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3 id="totalCustomers">0</h3>
+                    <p>Total Customers</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="newLeads">0</h3>
+                    <p>New Leads</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="conversions">0</h3>
+                    <p>Conversions</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="monthlyGrowth">0%</h3>
+                    <p>Monthly Growth</p>
+                </div>
+            </div>
+            <div class="table-container">
+                <h3 style="padding: 1rem; margin: 0; background: #f8f9fa;">Recent Activity</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Action</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentActivity">
+                        <tr>
+                            <td>Saquib</td>
+                            <td>New lead added</td>
+                            <td>2024-01-15</td>
+                            <td><span class="status-badge status-new">New</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ansari</td>
+                            <td>Status updated</td>
+                            <td>2024-01-14</td>
+                            <td><span class="status-badge status-contacted">Contacted</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

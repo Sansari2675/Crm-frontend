@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM System - Frontend Pages</title>
+    <link rel="stylesheet" href="../assets/css/style1.css">
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo" onclick="showPage('home')">CRM System</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('dashboard')" >Dashboard</a></li>
+                <li><a href="#" onclick="showPage('customers')" >Customers</a></li>
+                <li><a href="#" onclick="showPage('add-customer')" id="nav-add-customer" class="hidden">Add Customer</a></li>
+                <li><a href="#" onclick="showPage('login')" id="nav-login">Login</a></li>
+                <li><a href="#" onclick="showPage('register')" id="nav-register">Register</a></li>
+                <li><a href="#" onclick="logout()" id="nav-logout" class="display">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h1>Customer Relationship Management</h1>
+                <p>Manage your customers, track interactions, and grow your business efficiently</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary" onclick="showPage('login')">Login</a>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('register')">Get Started</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>🎯</h3>
+                    <p>Lead Management</p>
+                </div>
+                <div class="stat-card">
+                    <h3>📊</h3>
+                    <p>Analytics & Reports</p>
+                </div>
+                <div class="stat-card">
+                    <h3>🔐</h3>
+                    <p>Secure & Reliable</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="container">
+            <div class="form-container fade-in">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Login to Your Account</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <span id="loginSpinner" class="loading hidden"></span>
+                        Login
+                    </button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" onclick="showPage('register')" style="color: #3498db;">Sign up here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register" class="page">
+        <div class="container">
+            <div class="form-container fade-in">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Create Your Account</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" class="form-control" placeholder="Enter your full name" required>
+                        <div class="error-message" id="registerNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail" class="form-control" placeholder="Enter your email" required>
+                        <div class="error-message" id="registerEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" class="form-control" placeholder="Create a password" required>
+                        <div class="error-message" id="registerPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <span id="registerSpinner" class="loading hidden"></span>
+                        Create Account
+                    </button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Already have an account? <a href="#" onclick="showPage('login')" style="color: #3498db;">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Welcome to Your Dashboard</h1>
+                <p>Here's an overview of your customer data and recent activity</p>
+            </div>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3 id="totalCustomers">0</h3>
+                    <p>Total Customers</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="newLeads">0</h3>
+                    <p>New Leads</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="conversions">0</h3>
+                    <p>Conversions</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="monthlyGrowth">0%</h3>
+                    <p>Monthly Growth</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3 style="padding: 1rem; margin: 0; background: #f8f9fa;">Recent Activity</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Action</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentActivity">
+                        <tr>
+                            <td>John Doe</td>
+                            <td>New lead added</td>
+                            <td>2024-01-15</td>
+                            <td><span class="status-badge status-new">New</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jane Smith</td>
+                            <td>Status updated</td>
+                            <td>2024-01-14</td>
+                            <td><span class="status-badge status-contacted">Contacted</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Customer Page -->
+    <div id="add-customer" class="page">
+        <div class="container">
+            <div class="form-container fade-in">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Add New Customer</h2>
+                <form id="addCustomerForm">
+                    <div class="form-group">
+                        <label for="customerName">Full Name *</label>
+                        <input type="text" id="customerName" class="form-control" placeholder="Enter customer name" required>
+                        <div class="error-message" id="customerNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address *</label>
+                        <input type="email" id="customerEmail" class="form-control" placeholder="Enter email address" required>
+                        <div class="error-message" id="customerEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" class="form-control" placeholder="Enter phone number" required>
+                        <div class="error-message" id="customerPhoneError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerCompany">Company</label>
+                        <input type="text" id="customerCompany" class="form-control" placeholder="Enter company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerStatus">Status</label>
+                        <select id="customerStatus" class="form-control">
+                            <option value="New Lead">New Lead</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="Qualified">Qualified</option>
+                            <option value="Converted">Converted</option>
+                            <option value="Lost">Lost</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerNotes">Notes</label>
+                        <textarea id="customerNotes" class="form-control" rows="4" placeholder="Add any additional notes"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%;">
+                        <span id="addCustomerSpinner" class="loading hidden"></span>
+                        Add Customer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Customers Page -->
+    <div id="customers" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Customer Management</h1>
+                <p>View and manage all your customers</p>
+            </div>
+
+            <div class="search-filter">
+                <input type="text" id="searchCustomers" placeholder="Search customers..." style="flex: 1;">
+                <select id="filterStatus">
+                    <option value="">All Status</option>
+                    <option value="New Lead">New Lead</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Qualified">Qualified</option>
+                    <option value="Converted">Converted</option>
+                    <option value="Lost">Lost</option>
+                </select>
+                <button class="btn btn-primary" onclick="showPage('add-customer')">Add New Customer</button>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTable">
+                        <tr>
+                            <td>John Doe</td>
+                            <td>john.doe@example.com</td>
+                            <td>+1-555-0123</td>
+                            <td>ABC Corp</td>
+                            <td><span class="status-badge status-new">New Lead</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="viewCustomer('1')">View</button>
+                                <button class="btn btn-danger" onclick="deleteCustomer('1')">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jane Smith</td>
+                            <td>jane.smith@example.com</td>
+                            <td>+1-555-0124</td>
+                            <td>XYZ Ltd</td>
+                            <td><span class="status-badge status-contacted">Contacted</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="viewCustomer('2')">View</button>
+                                <button class="btn btn-danger" onclick="deleteCustomer('2')">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Profile Page -->
+    <div id="customer-profile" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 id="customerProfileName">Customer Profile</h1>
+                <p>View and manage customer details</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div class="form-container">
+                    <h3>Customer Information</h3>
+                    <form id="editCustomerForm">
+                        <div class="form-group">
+                            <label for="editCustomerName">Full Name</label>
+                            <input type="text" id="editCustomerName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editCustomerEmail">Email</label>
+                            <input type="email" id="editCustomerEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editCustomerPhone">Phone</label>
+                            <input type="tel" id="editCustomerPhone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editCustomerCompany">Company</label>
+                            <input type="text" id="editCustomerCompany" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="editCustomerStatus">Status</label>
+                            <select id="editCustomerStatus" class="form-control">
+                                <option value="New Lead">New Lead</option>
+                                <option value="Contacted">Contacted</option>
+                                <option value="Qualified">Qualified</option>
+                                <option value="Converted">Converted</option>
+                                <option value="Lost">Lost</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success">Update Customer</button>
+                    </form>
+                </div>
+
+                <div class="form-container">
+                    <h3>Add Interaction</h3>
+                    <form id="addInteractionForm">
+                        <div class="form-group">
+                            <label for="interactionType">Type</label>
+                            <select id="interactionType" class="form-control" required>
+                                <option value="Call">Call</option>
+                                <option value="Email">Email</option>
+                                <option value="Meeting">Meeting</option>
+                                <option value="Note">Note</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="interactionContent">Content</label>
+                            <textarea id="interactionContent" class="form-control" rows="4" placeholder="Describe the interaction..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Interaction</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3 style="padding: 1rem; margin: 0; background: #f8f9fa;">Interaction History</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Content</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="interactionHistory">
+                        <tr>
+                            <td><span class="status-badge status-new">Call</span></td>
+                            <td>Initial contact made, customer interested in product demo</td>
+                            <td>2024-01-15 10:30 AM</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-contacted">Email</span></td>
+                            <td>Sent product brochure and pricing information</td>
+                            <td>2024-01-14 2:15 PM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Page -->
+    <div id="admin-panel" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Admin Panel</h1>
+                <p>System administration and analytics</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3 id="totalUsers">0</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="activeUsers">0</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="systemUptime">99.9%</h3>
+                    <p>System Uptime</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="dataUsage">2.4GB</h3>
+                    <p>Data Usage</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="form-container">
+                    <h3>Export Data</h3>
+                    <p>Export customer data and reports</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="exportData('csv')">Export CSV</button>
+                        <button class="btn btn-success" onclick="exportData('excel')">Export Excel</button>
+                        <button class="btn btn-secondary" onclick="exportData('pdf')">Export PDF</button>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <h3>System Settings</h3>
+                    <p>Configure system preferences</p>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="showSystemSettings()">Configure</button>
+                        <button class="btn btn-danger" onclick="clearCache()">Clear Cache</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Customer Details -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Customer Details</h2>
+            <div id="modalContent">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

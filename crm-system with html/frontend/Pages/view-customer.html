@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="pages.css/view-customers.css">
+</head>
+<body>
+    <div id="add-customer" class="page">
+        <div class="container">
+            <div class="form-container fade-in">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Add New Customer</h2>
+                <form id="addCustomerForm">
+                    <div class="form-group">
+                        <label for="customerName">Full Name *</label>
+                        <input type="text" id="customerName" class="form-control" placeholder="Enter customer name" required>
+                        <div class="error-message" id="customerNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address *</label>
+                        <input type="email" id="customerEmail" class="form-control" placeholder="Enter email address" required>
+                        <div class="error-message" id="customerEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" class="form-control" placeholder="Enter phone number" required>
+                        <div class="error-message" id="customerPhoneError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerCompany">Company</label>
+                        <input type="text" id="customerCompany" class="form-control" placeholder="Enter company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerStatus">Status</label>
+                        <select id="customerStatus" class="form-control">
+                            <option value="New Lead">New Lead</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="Qualified">Qualified</option>
+                            <option value="Converted">Converted</option>
+                            <option value="Lost">Lost</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerNotes">Notes</label>
+                        <textarea id="customerNotes" class="form-control" rows="4" placeholder="Add any additional notes"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%;">
+                        <span id="addCustomerSpinner" class="loading hidden"></span>
+                        Add Customer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Customers Page -->
+    <div id="customers" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Customer Management</h1>
+                <p>View and manage all your customers</p>
+            </div>
+
+            <div class="search-filter">
+                <input type="text" id="searchCustomers" placeholder="Search customers..." style="flex: 1;">
+                <select id="filterStatus">
+                    <option value="">All Status</option>
+                    <option value="New Lead">New Lead</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Qualified">Qualified</option>
+                    <option value="Converted">Converted</option>
+                    <option value="Lost">Lost</option>
+                </select>
+                <button class="btn btn-primary" onclick="showPage('add-customer')">Add New Customer</button>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTable">
+                        <tr>
+                            <td>John Doe</td>
+                            <td>john.doe@example.com</td>
+                            <td>+1-555-0123</td>
+                            <td>ABC Corp</td>
+                            <td><span class="status-badge status-new">New Lead</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="viewCustomer('1')">View</button>
+                                <button class="btn btn-danger" onclick="deleteCustomer('1')">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jane Smith</td>
+                            <td>jane.smith@example.com</td>
+                            <td>+1-555-0124</td>
+                            <td>XYZ Ltd</td>
+                            <td><span class="status-badge status-contacted">Contacted</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="viewCustomer('2')">View</button>
+                                <button class="btn btn-danger" onclick="deleteCustomer('2')">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
